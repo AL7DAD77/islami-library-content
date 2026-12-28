@@ -7,8 +7,14 @@ This repository is a **content-only** repository for downloadable books and publ
 - The app source repository remains separate and private. This repository does not need access to it.
 - Only public metadata and files explicitly cleared for redistribution belong here.
 
-## Book admission checklist
-A book may be added to the public manifest only after all of the following are verified for the exact digital copy and edition:
+## Reading access versus redistribution
+- A reader's lawful access to a book is distinct from the app operator's permission to host and redistribute a copy.
+- A book may include an HTTPS `readingUrl` to its legitimate publisher, library, or rights-holder page even when redistribution is not approved. The app opens that source; it does not copy or mirror the file.
+- Users may import their own locally held PDF files into the in-app reader. Imported files stay on the user's device and are never uploaded to this repository.
+- Do not bypass paywalls, access controls, DRM, or source-site restrictions.
+
+## Book admission checklist for app-hosted downloads
+A book may be offered for download from this repository only after all of the following are verified for the exact digital copy and edition:
 1. The rights holder and edition are identified.
 2. The license or written permission explicitly allows hosting and redistribution of the actual digital file.
 3. Attribution, non-commercial, share-alike, and other conditions are recorded and can be met.
@@ -20,13 +26,14 @@ A tool, extractor, database, or catalog license does **not** automatically licen
 
 ## Manifest rules
 - `manifest.json` is the only published catalog entry point.
-- An empty `books` array means no downloadable books have been approved yet. Do not add placeholder books or fabricated download links.
-- The manifest format is defined by [schemas/manifest.schema.json](./schemas/manifest.schema.json) and must match the app's public catalog contract.
-- Every downloadable book must have `license.status: "approved"` and `license.redistributionAllowed: true`.
-- Every file part must include an HTTPS URL, exact byte size, media type/format, and SHA-256 digest.
-- Keep large books split into manageable complete parts; never label a partial set as a complete book.
+- An empty `books` array means no downloadable books are currently listed. Do not add placeholder books or fabricated download links.
+- `readingUrl` is a source link for direct reading/access; it is not a redistribution grant.
+- The manifest format is defined by [schemas/manifest.schema.json](./schemas/manifest.schema.json).
+- Every repository-hosted downloadable book must have `license.status: "approved"` and `license.redistributionAllowed: true`.
+- Every file part must include an HTTPS URL, exact byte size, format, and SHA-256 digest.
+- Never label a partial set as a complete book.
 
 ## Integrity and security
 - Never commit secrets or private repository references.
 - Review every change before publishing because this repository is public.
-- Use HTTPS only for downloadable files.
+- Use HTTPS only for reading and download URLs.
